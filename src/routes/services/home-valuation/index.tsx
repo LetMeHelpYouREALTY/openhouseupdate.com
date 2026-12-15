@@ -1,4 +1,5 @@
 import { $, component$, useSignal, useVisibleTask$ } from '@builder.io/qwik'
+import { sendLead } from '~/utils/send-lead'
 import type { DocumentHead } from '@builder.io/qwik-city'
 import FeaturedRealtor from '~/components/agent/featured-realtor'
 import HeadingImage from '~/components/media/heading-image'
@@ -20,12 +21,35 @@ export default component$(() => {
 
   const isSubmitting = useSignal(false)
   const isSubmitted = useSignal(false)
+  const sendFailed = useSignal(false)
 
   const handleSubmit = $(async () => {
     isSubmitting.value = true
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+    const ok = await sendLead({
+      name: ownerName.value,
+      email: email.value,
+      phone: phone.value || undefined,
+      message: [
+        `Home value request: ${propertyAddress.value}`,
+        `Type: ${propertyType.value}`,
+        bedrooms.value && `Bedrooms: ${bedrooms.value}`,
+        bathrooms.value && `Bathrooms: ${bathrooms.value}`,
+        squareFootage.value && `Square feet: ${squareFootage.value}`,
+        yearBuilt.value && `Year built: ${yearBuilt.value}`,
+        additionalInfo.value && `Notes: ${additionalInfo.value}`,
+      ]
+        .filter(Boolean)
+        .join('\n'),
+      type: 'Seller Inquiry',
+      tags: ['Home Value Request'],
+    })
+    if (!ok) {
+      isSubmitting.value = false
+      sendFailed.value = true
+      return
+    }
+    sendFailed.value = false
 
     // Track valuation request
     if (typeof window !== 'undefined' && window.gtag) {
@@ -330,6 +354,11 @@ export default component$(() => {
 
           {!isSubmitted.value ? (
             <form preventdefault:submit onSubmit$={handleSubmit}>
+              {sendFailed.value && (
+                <p style="color:#991b1b;margin-bottom:1rem;font-weight:600;">
+                  Your request didn't go through. Please try again or call (702) 200-3422.
+                </p>
+              )}
               <div class="form-group">
                 <label for="propertyAddress">Property Address *</label>
                 <input

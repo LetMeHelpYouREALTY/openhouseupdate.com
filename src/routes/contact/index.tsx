@@ -6,6 +6,7 @@ import HeadingImage from '~/components/media/heading-image'
 import OpenHouseWidgetSection from '~/components/realscout/open-house-widget-section'
 import EnhancedPageSEO, { createOptimizedHead } from '~/components/seo/enhanced-page-seo'
 import { business } from '~/config/business'
+import { sendLead } from '~/utils/send-lead'
 
 export default component$(() => {
   const name = useSignal('')
@@ -16,12 +17,25 @@ export default component$(() => {
 
   const isSubmitting = useSignal(false)
   const isSubmitted = useSignal(false)
+  const sendFailed = useSignal(false)
 
   const handleSubmit = $(async () => {
     isSubmitting.value = true
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+    const ok = await sendLead({
+      name: name.value,
+      email: email.value,
+      phone: phone.value || undefined,
+      message: `${inquiryType.value}: ${message.value}`,
+      type: 'General Inquiry',
+      tags: ['Contact Form'],
+    })
+    if (!ok) {
+      isSubmitting.value = false
+      sendFailed.value = true
+      return
+    }
+    sendFailed.value = false
 
     // Track contact form submission
     if (typeof window !== 'undefined' && window.gtag) {
@@ -79,6 +93,15 @@ export default component$(() => {
 
             {!isSubmitted.value ? (
               <form preventdefault:submit onSubmit$={handleSubmit}>
+                {sendFailed.value && (
+                  <p class="mb-4 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-800">
+                    Your message didn't go through. Please try again or call{' '}
+                    <a href={`tel:${business.phoneTel}`} class="font-semibold underline">
+                      {business.phoneDisplay}
+                    </a>
+                    .
+                  </p>
+                )}
                 <div class="space-y-6">
                   <div>
                     <label for="name" class="block text-sm font-medium text-gray-700 mb-2">

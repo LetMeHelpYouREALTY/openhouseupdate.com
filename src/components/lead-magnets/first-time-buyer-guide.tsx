@@ -1,229 +1,99 @@
 import { $, component$, useSignal } from '@builder.io/qwik'
+import { business } from '~/config/business'
+import { sendLead } from '~/utils/send-lead'
 
-interface FirstTimeBuyerGuideProps {
-  variant?: 'card' | 'banner' | 'inline'
-  className?: string
-}
+// Offers the printable first-time buyer checklist. Asking for it sends a
+// Follow Up Boss lead tagged with this guide, then opens the checklist.
+const TIMELINES = ['Within 3 months', '3 to 6 months', '6 to 12 months', 'Just researching']
 
-export default component$<FirstTimeBuyerGuideProps>(({ variant = 'card', className = '' }) => {
-  const isExpanded = useSignal(false)
+export default component$<{ class?: string }>((props) => {
+  const name = useSignal('')
   const email = useSignal('')
   const phone = useSignal('')
-  const isSubmitting = useSignal(false)
-  const isDownloaded = useSignal(false)
+  const timeline = useSignal(TIMELINES[3])
+  const status = useSignal<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
-  const guideFeatures = [
-    'Complete step-by-step home buying process',
-    'Las Vegas market insights and trends',
-    'First-time buyer programs and incentives',
-    'Mortgage pre-approval checklist',
-    'Neighborhood comparison guide',
-    'Negotiation strategies and tips',
-    'Closing cost breakdown',
-    'Moving checklist and timeline',
-  ]
-
-  const toggleExpanded = $(() => {
-    isExpanded.value = !isExpanded.value
-
-    // Track guide interaction
-    if (window?.enhancedRealEstateAnalytics) {
-      window.enhancedRealEstateAnalytics.trackWidgetInteraction(
-        'first_time_buyer_guide',
-        isExpanded.value ? 'guide_expanded' : 'guide_collapsed',
-        { depth: 'moderate', value: 2 }
-      )
-    }
+  const handleSubmit = $(async () => {
+    status.value = 'sending'
+    const ok = await sendLead({
+      name: name.value,
+      email: email.value,
+      phone: phone.value || undefined,
+      message: `Asked for the printable first-time buyer checklist. Timeline: ${timeline.value}.`,
+      type: 'General Inquiry',
+      tags: ['Guide - First-Time Buyer Checklist'],
+    })
+    status.value = ok ? 'sent' : 'error'
   })
 
-  const handleDownload = $(async () => {
-    isSubmitting.value = true
-
-    // Track download attempt
-    if (window?.enhancedRealEstateAnalytics) {
-      window.enhancedRealEstateAnalytics.trackFormSubmission(
-        'first_time_buyer_guide_download',
-        true,
-        {
-          email: email.value,
-          phone: phone.value,
-          source: 'first_time_buyer_guide_widget',
-        }
-      )
-    }
-
-    // Simulate download process
-    await new Promise((resolve) => setTimeout(resolve, 2000))
-
-    // Create download link
-    const link = document.createElement('a')
-    link.href = '/downloads/first-time-buyer-guide-las-vegas.pdf'
-    link.download = 'first-time-buyer-guide-las-vegas.pdf'
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-
-    isDownloaded.value = true
-    isSubmitting.value = false
-  })
-
-  const getVariantStyles = () => {
-    switch (variant) {
-      case 'banner':
-        return 'bg-gradient-to-r from-green-600 to-green-800 text-white p-6 rounded-lg shadow-lg'
-      case 'inline':
-        return 'bg-gray-50 border border-gray-200 p-4 rounded-lg'
-      default: // card
-        return 'bg-white border-2 border-green-500 p-6 rounded-lg shadow-lg'
-    }
-  }
-
-  if (isDownloaded.value) {
-    return (
-      <div class={`${getVariantStyles()} ${className}`}>
-        <div class="text-center">
-          <div class="text-green-600 text-4xl mb-4">📚</div>
-          <h3 class="text-xl font-bold text-gray-900 mb-2">Guide Downloaded!</h3>
-          <p class="text-gray-600 mb-4">
-            Your First-Time Buyer Guide has been downloaded. Check your downloads folder.
-          </p>
-          <div class="bg-green-50 p-4 rounded-lg">
-            <p class="text-sm text-green-800">
-              <strong>What's Next:</strong> Dr. Jan Duffy will contact you within 24 hours to
-              discuss your home buying goals and answer any questions about the process.
-            </p>
-          </div>
-        </div>
-      </div>
-    )
-  }
+  const input =
+    'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent'
 
   return (
-    <div class={`${getVariantStyles()} ${className}`}>
-      <style>{`
-        .guide-pulse {
-          animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.8; }
-        }
-      `}</style>
-
-      {!isExpanded.value ? (
-        <div class="text-center">
-          <div class="guide-pulse mb-4">
-            <div class="text-4xl mb-2">🏡</div>
-            <h3 class="text-xl font-bold text-gray-900 mb-2">Free First-Time Buyer Guide</h3>
-            <p class="text-gray-600 mb-4">
-              Everything you need to know about buying your first home in Las Vegas. Get expert
-              insights, checklists, and insider tips from Dr. Jan Duffy.
-            </p>
-            <div class="bg-gray-50 p-4 rounded-lg mb-4 text-left">
-              <h4 class="font-semibold text-gray-900 mb-2">What's Included:</h4>
-              <ul class="text-sm text-gray-600 space-y-1">
-                <li>✓ Complete home buying process</li>
-                <li>✓ Las Vegas market insights</li>
-                <li>✓ First-time buyer programs</li>
-                <li>✓ Mortgage pre-approval checklist</li>
-                <li>✓ And much more...</li>
-              </ul>
-            </div>
-            <button
-              type="button"
-              onClick$={toggleExpanded}
-              class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200 w-full"
-            >
-              Download My Free Guide →
-            </button>
-            <p class="text-xs text-gray-500 mt-2">
-              ✓ 25-page comprehensive guide ✓ No obligation ✓ Instant download
-            </p>
-          </div>
+    <div class={`bg-white border-2 border-[#3A8DDE] rounded-xl p-6 md:p-8 shadow-md ${props.class ?? ''}`}>
+      <h2 class="text-2xl font-bold text-gray-900 mb-2">Free printable first-time buyer checklist</h2>
+      {status.value === 'sent' ? (
+        <div>
+          <p class="text-gray-700 mb-4">
+            Your checklist is ready. Open it, then print it or save it as a PDF. Dr. Jan will follow
+            up with you personally.
+          </p>
+          <a
+            href="/first-time-buyer-checklist/"
+            class="inline-block bg-[#0c4a84] text-white font-bold px-6 py-3 rounded-lg"
+          >
+            Open the printable checklist
+          </a>
         </div>
       ) : (
-        <div>
-          <div class="flex justify-between items-center mb-4">
-            <h3 class="text-xl font-bold text-gray-900">First-Time Buyer Guide</h3>
-            <button
-              type="button"
-              onClick$={toggleExpanded}
-              class="text-gray-400 hover:text-gray-600 text-2xl"
-            >
-              ×
-            </button>
-          </div>
-
-          <div class="mb-6">
-            <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
-              <h4 class="font-semibold text-green-800 mb-2">Complete Guide Includes:</h4>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                {guideFeatures.map((feature) => (
-                  <div key={feature} class="flex items-center text-sm text-green-700">
-                    <span class="text-green-500 mr-2">✓</span>
-                    {feature}
-                  </div>
+        <>
+          <p class="text-gray-700 mb-6">
+            This guide in a one-page checklist: what to gather for your lender, what to ask at each
+            open house, and how to stay safe on closing day.
+          </p>
+          <form preventdefault:submit onSubmit$={handleSubmit} class="grid gap-4 md:grid-cols-2">
+            <div>
+              <label for="ftb-name" class="block text-sm font-medium text-gray-700 mb-1">Name *</label>
+              <input id="ftb-name" required autoComplete="name" bind:value={name} class={input} />
+            </div>
+            <div>
+              <label for="ftb-email" class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+              <input id="ftb-email" type="email" required autoComplete="email" bind:value={email} class={input} />
+            </div>
+            <div>
+              <label for="ftb-phone" class="block text-sm font-medium text-gray-700 mb-1">Phone (optional)</label>
+              <input id="ftb-phone" type="tel" autoComplete="tel" bind:value={phone} class={input} />
+            </div>
+            <div>
+              <label for="ftb-timeline" class="block text-sm font-medium text-gray-700 mb-1">
+                When are you hoping to move?
+              </label>
+              <select id="ftb-timeline" bind:value={timeline} class={input}>
+                {TIMELINES.map((t) => (
+                  <option key={t} value={t}>{t}</option>
                 ))}
-              </div>
+              </select>
             </div>
-
-            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <h4 class="font-semibold text-blue-800 mb-2">Why This Guide?</h4>
-              <ul class="text-sm text-blue-700 space-y-1">
-                <li>
-                  • Written by Dr. Jan Duffy, licensed since 2008 · 35 years in Las Vegas
-                </li>
-                <li>• Updated with current market conditions and programs</li>
-                <li>• Includes exclusive first-time buyer incentives and programs</li>
-                <li>• Real examples and case studies from successful buyers</li>
-              </ul>
+            <div class="md:col-span-2">
+              {status.value === 'error' && (
+                <p class="mb-3 rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-800">
+                  That didn't go through. Please try again or call{' '}
+                  <a href={`tel:${business.phoneTel}`} class="font-semibold underline">{business.phoneDisplay}</a>.
+                </p>
+              )}
+              <button
+                type="submit"
+                disabled={status.value === 'sending'}
+                class="bg-[#0c4a84] text-white font-bold px-6 py-3 rounded-lg disabled:opacity-60"
+              >
+                {status.value === 'sending' ? 'Sending…' : 'Get the printable checklist'}
+              </button>
+              <p class="mt-2 text-xs text-gray-500">
+                Dr. Jan may email or call you about your move. No spam, and you can opt out anytime.
+              </p>
             </div>
-          </div>
-
-          <form onSubmit$={handleDownload} class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label for="buyer-email" class="block text-sm font-medium text-gray-700 mb-1">
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  id="buyer-email"
-                  bind:value={email}
-                  placeholder="your@email.com"
-                  required
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
-                />
-              </div>
-
-              <div>
-                <label for="buyer-phone" class="block text-sm font-medium text-gray-700 mb-1">
-                  Phone Number
-                </label>
-                <input
-                  type="tel"
-                  id="buyer-phone"
-                  bind:value={phone}
-                  placeholder="Your phone number"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting.value}
-              class="w-full bg-green-600 hover:bg-green-700 disabled:bg-green-400 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200"
-            >
-              {isSubmitting.value ? 'Preparing Your Guide...' : 'Download My Free Guide Now!'}
-            </button>
-
-            <p class="text-xs text-gray-500 text-center">
-              By downloading this guide, you agree to receive communications from Dr. Jan Duffy
-              about first-time buyer opportunities and real estate services in Las Vegas.
-            </p>
           </form>
-        </div>
+        </>
       )}
     </div>
   )

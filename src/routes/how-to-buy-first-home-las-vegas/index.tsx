@@ -5,6 +5,7 @@ import HeadingImage from '~/components/media/heading-image'
 import OpenHouseWidgetSection from '~/components/realscout/open-house-widget-section'
 import EnhancedPageSEO from '~/components/seo/enhanced-page-seo'
 import InternalLinking from '~/components/seo/internal-linking'
+import FirstTimeBuyerGuide from '~/components/lead-magnets/first-time-buyer-guide'
 
 export default component$(() => {
   return (
@@ -144,6 +145,8 @@ export default component$(() => {
       </div>
 
       <OpenHouseWidgetSection pageKey="first-home" />
+
+      <FirstTimeBuyerGuide class="mb-8" />
 
       <div class="step-section">
         <h2>
