@@ -70,7 +70,9 @@ export default component$<{ class?: string }>((props) => {
               </label>
               <select id="ftb-timeline" bind:value={timeline} class={input}>
                 {TIMELINES.map((t) => (
-                  <option key={t} value={t}>{t}</option>
+                  <option key={t} value={t} selected={t === timeline.value}>
+                    {t}
+                  </option>
                 ))}
               </select>
             </div>
