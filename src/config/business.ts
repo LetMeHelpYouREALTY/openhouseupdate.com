@@ -16,17 +16,12 @@ export const business = {
   phoneDisplay: '(702) 200-3422',
   phoneTel: '+17022003422',
   phoneE164: '+1-702-200-3422',
-  streetAddress: '760 Windover Ct',
   addressLocality: 'Las Vegas',
   addressRegion: 'NV',
-  postalCode: '89138',
   addressCountry: 'US',
-  fullAddress: '760 Windover Ct, Las Vegas, NV 89138',
   siteUrl: 'https://www.openhouseupdate.com',
   mapsCid: '10510033543364017077',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Open+House+Marketplace&query_place_id=ChIJjQ0mcEy_yIARtfumudIj25E',
-  directionsUrl:
-    'https://www.google.com/maps/dir/?api=1&destination=760+Windover+Ct,+Las+Vegas,+NV+89138',
   reviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Open+House+Marketplace&query_place_id=ChIJjQ0mcEy_yIARtfumudIj25E',
   writeReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJjQ0mcEy_yIARtfumudIj25E',
   geo: {

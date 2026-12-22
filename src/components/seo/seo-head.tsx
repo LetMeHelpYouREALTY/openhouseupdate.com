@@ -84,7 +84,7 @@ export const createSEOHead = (props: SEOHeadProps): DocumentHeadValue => {
     { name: 'geo.region', content: 'US-NV' },
     {
       name: 'geo.placename',
-      content: `${business.addressLocality}, ${business.addressRegion} ${business.postalCode}`,
+      content: `${business.addressLocality}, ${business.addressRegion}`,
     },
   ]
 

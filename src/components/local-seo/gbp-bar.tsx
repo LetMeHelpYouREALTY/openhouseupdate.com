@@ -76,10 +76,7 @@ export default component$(() => {
             {business.agentName} · REALTOR®
           </p>
           <p>
-            <a href={business.mapsUrl}>
-              {business.streetAddress}, {business.addressLocality}, {business.addressRegion}{' '}
-              {business.postalCode}
-            </a>
+            {business.brokerage} · License {business.license}
           </p>
           <p>
             <a href={`tel:${business.phoneTel}`}>{business.phoneDisplay}</a> ·{' '}
@@ -92,11 +89,11 @@ export default component$(() => {
           </a>
           <a
             class="directions"
-            href={business.directionsUrl}
+            href={business.calendlyUrl}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
           >
-            Directions
+            Book a call
           </a>
           <a class="reviews" href={business.reviewsUrl} target="_blank" rel="noopener noreferrer">
             View Google Reviews

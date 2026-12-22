@@ -226,7 +226,7 @@ export const head: DocumentHead = ({ head, url }) => {
     },
     {
       name: 'geo.placename',
-      content: 'Las Vegas, NV 89138',
+      content: 'Las Vegas, NV',
     },
     {
       name: 'google-site-verification',

@@ -24,10 +24,8 @@ export default component$<StructuredDataProps>(({ type, data }) => {
           email: business.email,
           address: {
             '@type': 'PostalAddress',
-            streetAddress: business.streetAddress,
             addressLocality: business.addressLocality,
             addressRegion: business.addressRegion,
-            postalCode: business.postalCode,
             addressCountry: business.addressCountry,
           },
           areaServed: {

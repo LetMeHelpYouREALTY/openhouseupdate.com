@@ -62,13 +62,10 @@ export default component$<EnhancedStructuredDataProps>(
             logo: getAbsoluteImageUrl('logo'),
             address: {
               '@type': 'PostalAddress',
-              streetAddress: business.streetAddress,
               addressLocality: business.addressLocality,
               addressRegion: business.addressRegion,
-              postalCode: business.postalCode,
               addressCountry: business.addressCountry,
             },
-            hasMap: business.mapsUrl,
             areaServed: [
               {
                 '@type': 'City',
@@ -265,10 +262,8 @@ export default component$<EnhancedStructuredDataProps>(
             description: business.description,
             address: {
               '@type': 'PostalAddress',
-              streetAddress: business.streetAddress,
               addressLocality: business.addressLocality,
               addressRegion: business.addressRegion,
-              postalCode: business.postalCode,
               addressCountry: business.addressCountry,
             },
             contactPoint: {
@@ -307,13 +302,10 @@ export default component$<EnhancedStructuredDataProps>(
             email: business.email,
             address: {
               '@type': 'PostalAddress',
-              streetAddress: business.streetAddress,
               addressLocality: business.addressLocality,
               addressRegion: business.addressRegion,
-              postalCode: business.postalCode,
               addressCountry: business.addressCountry,
             },
-            hasMap: business.mapsUrl,
             url: CANONICAL_HOME,
             openingHours: business.openingHours,
             openingHoursSpecification: business.openingHoursSpecification.map((hours) => ({

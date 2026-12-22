@@ -1,6 +1,5 @@
 import { component$ } from '@builder.io/qwik'
 import FeaturedRealtor from '~/components/agent/featured-realtor'
-import GoogleMapEmbed from '~/components/local-seo/google-map-embed'
 import { business } from '~/config/business'
 import styles from './footer.module.css'
 
@@ -24,11 +23,9 @@ export default component$(() => {
                 </a>
               </p>
               <p>
-                <a href={business.mapsUrl} class={styles.footerLink}>
-                  {business.streetAddress}
-                  <br />
-                  {business.addressLocality}, {business.addressRegion} {business.postalCode}
-                </a>
+                {business.brokerage}
+                <br />
+                License {business.license}
               </p>
               <p>Office hours: {business.hoursDisplay}</p>
               <p>
@@ -37,12 +34,12 @@ export default component$(() => {
                 </a>
                 {' · '}
                 <a
-                  href={business.directionsUrl}
+                  href={business.calendlyUrl}
                   class={styles.footerLink}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener"
                 >
-                  Directions
+                  Book a call
                 </a>
                 {' · '}
                 <a
@@ -224,10 +221,6 @@ export default component$(() => {
           </style>
 
           <realscout-advanced-search agent-encoded-id="QWdlbnQtMjI1MDUw" />
-        </div>
-
-        <div class={styles.footerMap}>
-          <GoogleMapEmbed title="Open House Marketplace office on Google Maps" height="280px" />
         </div>
 
         {/* Footer Bottom */}
