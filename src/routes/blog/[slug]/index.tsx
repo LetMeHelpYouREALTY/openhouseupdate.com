@@ -17,7 +17,7 @@ export default component$(() => {
     return (
       <section class="container mx-auto px-6 py-16 text-center">
         <h1 class="text-3xl font-bold text-gray-900 mb-4">Article not found</h1>
-        <p class="text-gray-600 mb-6">That blog post is not published on Open House Marketplace.</p>
+        <p class="text-gray-600 mb-6">That blog post is not published on Open House Update.</p>
         <FeaturedRealtor variant="hero" />
         <OpenHouseWidgetSection pageKey="blog-post" h2="Missing Article Open House Update" />
         <a href="/blog" class="text-blue-600 font-semibold">
@@ -89,8 +89,7 @@ export default component$(() => {
       <div class="blog-cta">
         <h2 class="text-2xl font-bold text-gray-900 mb-2">Tour this weekend’s open houses</h2>
         <p class="text-gray-700 mb-4">
-          {business.agentName} at {business.gbpName}. Office hours, phone, and the map are in the
-          footer.
+          {business.agentName} at {business.gbpName}. Hours and phone are in the footer.
         </p>
         <a
           href="/this-weekend"
@@ -107,7 +106,7 @@ export const head: DocumentHead = ({ params }) => {
   const post = getBlogPostBySlug(params.slug)
   if (!post) {
     return {
-      title: 'Article not found | Open House Marketplace',
+      title: 'Article not found | Open House Update',
       meta: [{ name: 'robots', content: 'noindex, follow' }],
     }
   }

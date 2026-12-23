@@ -3,7 +3,7 @@ import { business } from '~/config/business'
 
 export default component$(() => {
   return (
-    <section class="gbp-bar" aria-label="Open House Marketplace office details">
+    <section class="gbp-bar" aria-label="Open House Update contact details">
       <style>{`
         .gbp-bar {
           background: #0A2540;
@@ -94,9 +94,6 @@ export default component$(() => {
             rel="noopener"
           >
             Book a call
-          </a>
-          <a class="reviews" href={business.reviewsUrl} target="_blank" rel="noopener noreferrer">
-            View Google Reviews
           </a>
         </div>
       </div>

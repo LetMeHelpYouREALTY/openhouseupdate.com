@@ -232,22 +232,6 @@ export default component$(() => {
                 </div>
               </div>
             </div>
-
-            {/* Quick Actions */}
-            <div class="bg-gradient-to-r from-blue-600 to-green-600 rounded-lg shadow-lg p-8 text-white">
-              <h3 class="text-2xl font-bold mb-4">Quick Actions</h3>
-              <div class="space-y-4">
-                <a
-                  href={business.reviewsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="block bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg p-4 transition-colors"
-                >
-                  <div class="font-semibold">View Google Reviews</div>
-                  <div class="text-sm opacity-90">See {business.gbpName} on Google Maps</div>
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </div>

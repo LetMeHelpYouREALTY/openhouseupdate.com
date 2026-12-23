@@ -86,19 +86,19 @@ export const siteImages = {
   },
   contact: {
     file: 'heading-contact-office.jpg',
-    alt: 'Open House Marketplace contact page for Las Vegas weekend open houses',
+    alt: 'Open House Update contact page for Las Vegas weekend open houses',
     width: 1280,
     height: 720,
   },
   about: {
     file: 'heading-about-agent.jpg',
-    alt: 'Dr. Jan Duffy real estate office for Open House Marketplace in Summerlin Las Vegas',
+    alt: 'Dr. Jan Duffy, Open House Update, Las Vegas',
     width: 1280,
     height: 720,
   },
   'og-default': {
     file: 'og-default.jpg',
-    alt: 'Las Vegas weekend open houses with Dr. Jan Duffy at Open House Marketplace',
+    alt: 'Las Vegas weekend open houses with Dr. Jan Duffy at Open House Update',
     width: 1280,
     height: 720,
   },
@@ -158,7 +158,7 @@ export const siteImages = {
   },
   'people-also-ask': {
     file: 'heading-people-also-ask.jpg',
-    alt: 'Open House Marketplace office desk with Las Vegas Valley neighborhood maps',
+    alt: 'Desk with Las Vegas Valley neighborhood maps',
     width: 1280,
     height: 720,
   },
@@ -236,7 +236,7 @@ export const siteImages = {
   },
   logo: {
     file: 'logo.png',
-    alt: 'Open House Marketplace logo',
+    alt: 'Open House Update logo',
     width: 512,
     height: 512,
   },

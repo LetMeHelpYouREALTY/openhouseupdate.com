@@ -5,7 +5,6 @@ import HeadingImage from '~/components/media/heading-image'
 import OpenHouseWidgetSection from '~/components/realscout/open-house-widget-section'
 import EnhancedPageSEO, { createOptimizedHead } from '~/components/seo/enhanced-page-seo'
 import InternalLinking from '~/components/seo/internal-linking'
-import { business } from '~/config/business'
 
 export default component$(() => {
   return (
@@ -245,23 +244,13 @@ export default component$(() => {
             <h3>Licensed Since 2008</h3>
             <p>Las Vegas REALTOR®.</p>
           </div>
-
-          <div class="credential-item">
-            <h3>Google Reviews</h3>
-            <p>
-              Read Google reviews for Open House Marketplace or write one after your tour at{' '}
-              <a href={business.reviewsUrl} target="_blank" rel="noopener noreferrer">
-                Google Maps
-              </a>
-            </p>
-          </div>
         </div>
       </div>
 
       <HeadingImage
         imageKey="about"
         heading="About Dr. Jan Duffy"
-        alt="Dr. Jan Duffy office for Open House Marketplace in Summerlin Las Vegas"
+        alt="Dr. Jan Duffy, Open House Update, Las Vegas"
         variant="section"
       />
 

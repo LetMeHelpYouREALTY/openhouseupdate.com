@@ -14,7 +14,7 @@ export default component$(() => {
           imageKey="about"
           heading="Terms of Service"
           variant="section"
-          alt="Open House Marketplace office for Las Vegas weekend open houses"
+          alt="Open House Update, Las Vegas weekend open houses"
         />
 
         <OpenHouseWidgetSection pageKey="terms" />

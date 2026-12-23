@@ -161,7 +161,7 @@ export default component$<EnhancedStructuredDataProps>(
           return {
             '@context': 'https://schema.org',
             '@type': 'RealEstateService',
-            name: 'Open House Marketplace - Las Vegas Real Estate',
+            name: 'Open House Update - Las Vegas Real Estate',
             alternateName: [business.siteName, business.agentName],
             description:
               'Professional real estate services in Las Vegas, Nevada. Expert guidance for buying and selling homes.',
@@ -247,7 +247,7 @@ export default component$<EnhancedStructuredDataProps>(
             },
             mainEntity: {
               '@type': 'RealEstateService',
-              name: 'Open House Marketplace - Las Vegas Real Estate',
+              name: 'Open House Update - Las Vegas Real Estate',
             },
           }
 

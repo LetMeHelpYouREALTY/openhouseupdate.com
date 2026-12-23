@@ -41,15 +41,6 @@ export default component$(() => {
                 >
                   Book a call
                 </a>
-                {' · '}
-                <a
-                  href={business.reviewsUrl}
-                  class={styles.footerLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Google Reviews
-                </a>
               </p>
             </div>
           </div>

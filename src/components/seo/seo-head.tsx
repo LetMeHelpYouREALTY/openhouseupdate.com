@@ -32,7 +32,7 @@ export const createSEOHead = (props: SEOHeadProps): DocumentHeadValue => {
     keywords = [],
     canonicalUrl,
     ogImage = getOgImageUrl(),
-    ogImageAlt = 'Open House Marketplace weekend open houses in Las Vegas',
+    ogImageAlt = 'Open House Update weekend open houses in Las Vegas',
     ogType = 'website',
     articleAuthor,
     articlePublishedTime,

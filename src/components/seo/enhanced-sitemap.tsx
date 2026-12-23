@@ -59,8 +59,8 @@ export default component$<EnhancedSitemapProps>(
                 },
                 {
                   loc: 'https://www.openhouseupdate.com/images/heading-about-agent.jpg',
-                  caption: 'Open House Marketplace office in Summerlin Las Vegas',
-                  title: 'Dr. Jan Duffy - Open House Marketplace',
+                  caption: 'Dr. Jan Duffy, Open House Update, Las Vegas',
+                  title: 'Dr. Jan Duffy - Open House Update',
                 },
               ]
             : undefined,

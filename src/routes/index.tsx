@@ -6,7 +6,6 @@ import PerformanceMonitor from '~/components/performance/performance-monitor'
 import OpenHouseWidgetSection from '~/components/realscout/open-house-widget-section'
 import EnhancedPageSEO, { createOptimizedHead } from '~/components/seo/enhanced-page-seo'
 import InternalLinking from '~/components/seo/internal-linking'
-import ClientTestimonials from '~/components/testimonials/client-testimonials'
 
 export default component$(() => {
   const showAdvanced = useSignal(true)
@@ -578,8 +577,6 @@ export default component$(() => {
               </div>
             </div>
           </div>
-
-          <ClientTestimonials />
 
           <div class="specialist-expertise">
             <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">

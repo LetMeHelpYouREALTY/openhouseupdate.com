@@ -4,7 +4,7 @@ import { business } from '~/config/business'
 
 /**
  * Do not invent named client reviews or star counts.
- * Point homebuyers to the live Google Business Profile reviews.
+ * Not used on any page. This site has no Google Business Profile of its own.
  */
 export default component$(() => {
   return (
@@ -46,20 +46,12 @@ export default component$(() => {
       <div class="google-reviews-card">
         <HeadingImage
           imageKey="about"
-          heading="Google reviews for Open House Marketplace"
+          heading="Talk with Dr. Jan Duffy"
           variant="section"
         />
-        <h2>Read Google reviews for {business.gbpName}</h2>
-        <p>
-          {business.agentName}. Reviews live on Google Maps — this site does not publish invented
-          star ratings.
-        </p>
-        <a href={business.reviewsUrl} target="_blank" rel="noopener noreferrer">
-          View Google Reviews
-        </a>
-        <a href={business.writeReviewUrl} target="_blank" rel="noopener noreferrer">
-          Write a Google Review
-        </a>
+        <h2>Questions about a home? Talk with {business.agentName}</h2>
+        <p>This site does not publish invented reviews or star ratings.</p>
+        <a href={`tel:${business.phoneTel}`}>Call {business.phoneDisplay}</a>
       </div>
     </section>
   )

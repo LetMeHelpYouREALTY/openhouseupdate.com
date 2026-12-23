@@ -233,7 +233,7 @@ export const pageSnippets: Record<string, PageSnippetConfig> = {
   'green-valley': {
     title: 'Green Valley Henderson Open Houses | 89012–89014 | Dr. Jan Duffy',
     description:
-      'Green Valley Ranch, Coronado High School attendance area, and 89012–89014 weekend open houses with Dr. Jan Duffy at Open House Marketplace.',
+      'Green Valley Ranch, Coronado High School attendance area, and 89012–89014 weekend open houses with Dr. Jan Duffy at Open House Update.',
     keywords: [
       'Green Valley open houses',
       'Green Valley Ranch homes',
@@ -514,7 +514,7 @@ export const pageSnippets: Record<string, PageSnippetConfig> = {
   },
 
   'summerlin-vs-henderson-comparison': {
-    title: 'Summerlin vs Henderson Side-by-Side | Open House Marketplace',
+    title: 'Summerlin vs Henderson Side-by-Side | Open House Update',
     description:
       'Side-by-side notes on Summerlin (89134–89138) and Henderson (89002–89074): I-215 commute, named campuses, and typical square footage with Dr. Jan Duffy.',
     keywords: [

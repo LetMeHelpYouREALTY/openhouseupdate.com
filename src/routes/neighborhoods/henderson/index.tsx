@@ -232,7 +232,7 @@ export default component$(() => {
           <p>
             Clark County School District campuses include Coronado High School and Green Valley High
             School. Confirm the elementary and middle campus printed on each listing. Open House
-            Marketplace does not rank school quality.
+            Update does not rank school quality.
           </p>
 
           <h3>Commute to Las Vegas</h3>

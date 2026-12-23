@@ -178,7 +178,7 @@ export default component$(() => {
       <div class="hub-cta">
         <h2>Compare inventory in person</h2>
         <p>
-          Open House Marketplace does not rank neighborhoods as safest or best for any group.
+          Open House Update does not rank neighborhoods as safest or best for any group.
           Compare named school campuses, square footage, HVAC age, HOA dues, and I-15 / I-215
           commute.
         </p>
@@ -194,7 +194,7 @@ export const head: DocumentHead = {
     {
       name: 'description',
       content:
-        'Weekend open houses by Las Vegas neighborhood: Summerlin 89134–89144, Henderson, Green Valley, North Las Vegas, Spring Valley, and Enterprise. Tour with Dr. Jan Duffy at Open House Marketplace.',
+        'Weekend open houses by Las Vegas neighborhood: Summerlin 89134–89144, Henderson, Green Valley, North Las Vegas, Spring Valley, and Enterprise. Tour with Dr. Jan Duffy at Open House Update.',
     },
     {
       name: 'robots',

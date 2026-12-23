@@ -233,7 +233,7 @@ export const pageFAQs: Record<string, PageFAQ[]> = {
     {
       question: 'Which named schools serve North Las Vegas?',
       answer:
-        'Clark County School District campuses vary by street, including newer campuses in Skye Canyon (89084) and Centennial Hills (89031). Confirm the elementary, middle, and high school printed on the listing. Open House Marketplace does not rank school quality.',
+        'Clark County School District campuses vary by street, including newer campuses in Skye Canyon (89084) and Centennial Hills (89031). Confirm the elementary, middle, and high school printed on the listing. Open House Update does not rank school quality.',
     },
   ],
 
@@ -251,7 +251,7 @@ export const pageFAQs: Record<string, PageFAQ[]> = {
     {
       question: 'Which named schools serve Spring Valley?',
       answer:
-        'Bonanza High School and Spring Valley High School serve large parts of the area. Confirm the elementary and middle campus printed on each listing. Open House Marketplace does not rank campuses.',
+        'Bonanza High School and Spring Valley High School serve large parts of the area. Confirm the elementary and middle campus printed on each listing. Open House Update does not rank campuses.',
     },
   ],
 
@@ -492,7 +492,7 @@ export const pageFAQs: Record<string, PageFAQ[]> = {
     {
       question: 'What part of Vegas to stay away from?',
       answer:
-        'Open House Marketplace does not rank Las Vegas neighborhoods as places to avoid or as safest. Compare named school campuses (Palo Verde High, Coronado High, Green Valley High), square footage, HVAC age, HOA dues, and commute via I-15 / I-215. Tour Summerlin (89134–89144), Henderson (89002–89074), North Las Vegas (89084 Skye Canyon), Spring Valley (89103–89147), and Enterprise (89178 Mountain’s Edge) with Dr. Jan Duffy. The office phone is in the footer. Check official sources for any statistic you need; this site will not steer buyers with crime rankings.',
+        'Open House Update does not rank Las Vegas neighborhoods as places to avoid or as safest. Compare named school campuses (Palo Verde High, Coronado High, Green Valley High), square footage, HVAC age, HOA dues, and commute via I-15 / I-215. Tour Summerlin (89134–89144), Henderson (89002–89074), North Las Vegas (89084 Skye Canyon), Spring Valley (89103–89147), and Enterprise (89178 Mountain’s Edge) with Dr. Jan Duffy. The office phone is in the footer. Check official sources for any statistic you need; this site will not steer buyers with crime rankings.',
     },
     {
       question: 'What salary do you need to live comfortably in Las Vegas?',
@@ -517,7 +517,7 @@ export const pageFAQs: Record<string, PageFAQ[]> = {
     {
       question: 'How should I compare Las Vegas areas besides crime rankings?',
       answer:
-        'Compare named school campuses (Palo Verde High, Coronado High, Green Valley High), commute via I-15 / I-215, HOA dues, square footage, HVAC age, and weekend open-house inventory. Open House Marketplace does not rank neighborhoods as safest or least safe. Tour Summerlin (89134–89144), Henderson (89002–89074), and North Las Vegas (89084 Skye Canyon) with Dr. Jan Duffy. The office phone is in the footer.',
+        'Compare named school campuses (Palo Verde High, Coronado High, Green Valley High), commute via I-15 / I-215, HOA dues, square footage, HVAC age, and weekend open-house inventory. Open House Update does not rank neighborhoods as safest or least safe. Tour Summerlin (89134–89144), Henderson (89002–89074), and North Las Vegas (89084 Skye Canyon) with Dr. Jan Duffy. The office phone is in the footer.',
     },
     {
       question: 'Should I buy a condo or single-family home in Las Vegas?',
@@ -542,7 +542,7 @@ export const pageFAQs: Record<string, PageFAQ[]> = {
     {
       question: 'Is it safe to walk around downtown Las Vegas at night?',
       answer:
-        'Open House Marketplace does not rank downtown Las Vegas or any suburb as safe or unsafe. Fremont Street Experience (89101) is a lit pedestrian mall with casino security. For housing, compare 89101 / 89104 listings against Summerlin (89134–89144), Henderson (89002–89074), Spring Valley (89103–89147), and North Las Vegas (89030–89086) using square footage, HOA dues, HVAC age, and commute. Tour with Dr. Jan Duffy. The office phone is in the footer.',
+        'Open House Update does not rank downtown Las Vegas or any suburb as safe or unsafe. Fremont Street Experience (89101) is a lit pedestrian mall with casino security. For housing, compare 89101 / 89104 listings against Summerlin (89134–89144), Henderson (89002–89074), Spring Valley (89103–89147), and North Las Vegas (89030–89086) using square footage, HOA dues, HVAC age, and commute. Tour with Dr. Jan Duffy. The office phone is in the footer.',
     },
     {
       question: 'Which Las Vegas neighborhoods have the most amenities?',
@@ -582,7 +582,7 @@ export const pageFAQs: Record<string, PageFAQ[]> = {
     {
       question: 'Which named schools serve Las Vegas neighborhoods?',
       answer:
-        'Clark County School District campuses vary by street. Examples: **Summerlin** — Palo Verde High School and West Career and Technical Academy; **Green Valley** — Coronado High School; **Henderson** — Green Valley High and Coronado High. Confirm the campus printed on each listing. Open House Marketplace does not rank school quality. Use the office phone in the footer for a tour list filtered by campus name.',
+        'Clark County School District campuses vary by street. Examples: **Summerlin** — Palo Verde High School and West Career and Technical Academy; **Green Valley** — Coronado High School; **Henderson** — Green Valley High and Coronado High. Confirm the campus printed on each listing. Open House Update does not rank school quality. Use the office phone in the footer for a tour list filtered by campus name.',
     },
     {
       question: 'Should I buy an investment property or primary residence in Las Vegas?',

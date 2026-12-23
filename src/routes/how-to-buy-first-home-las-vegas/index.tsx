@@ -221,7 +221,7 @@ export default component$(() => {
         <p>
           Las Vegas Valley neighborhoods differ by zip code, housing type, and commute. Compare Palo
           Verde High, Coronado High, Green Valley High, square footage, HOA dues, and I-15 / I-215
-          drive times. Open House Marketplace does not rank areas as safest.
+          drive times. Open House Update does not rank areas as safest.
         </p>
         <h3>First-time buyer inventory by area:</h3>
         <ul>

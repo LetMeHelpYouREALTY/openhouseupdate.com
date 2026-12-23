@@ -66,7 +66,7 @@ export default component$(() => {
   )
 })
 
-const defaultTitle = 'Open House Marketplace | Weekend Open Houses Las Vegas | Dr. Jan Duffy'
+const defaultTitle = 'Open House Update | Weekend Open Houses Las Vegas | Dr. Jan Duffy'
 const defaultDescription = `Weekend open houses and Las Vegas property viewing with ${business.gbpName}. ${business.agentName}, REALTOR®.`
 
 export const head: DocumentHead = ({ head, url }) => {
@@ -196,7 +196,7 @@ export const head: DocumentHead = ({ head, url }) => {
           },
           {
             property: 'og:image:alt',
-            content: 'Weekend open houses in Las Vegas with Open House Marketplace',
+            content: 'Weekend open houses in Las Vegas with Open House Update',
           },
         ]
       : []),

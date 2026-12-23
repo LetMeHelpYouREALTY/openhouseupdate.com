@@ -14,7 +14,7 @@ export default component$(() => {
           imageKey="contact"
           heading="Privacy Policy"
           variant="section"
-          alt="Open House Marketplace contact heading for the privacy policy"
+          alt="Open House Update contact heading for the privacy policy"
         />
 
         <OpenHouseWidgetSection pageKey="privacy" />
