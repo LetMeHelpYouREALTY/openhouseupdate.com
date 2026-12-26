@@ -56,8 +56,13 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "destination": "https://www.openhousemarketplace.com/",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
-      "destination": "https://www.openhouseupdate.com/$1",
+      "destination": "https://www.openhousemarketplace.com/",
       "permanent": true,
       "has": [
         {
@@ -68,7 +73,7 @@
     },
     {
       "source": "/robots.txt",
-      "destination": "https://www.openhouseupdate.com/robots.txt",
+      "destination": "https://www.openhousemarketplace.com/robots.txt",
       "permanent": true,
       "has": [
         {
