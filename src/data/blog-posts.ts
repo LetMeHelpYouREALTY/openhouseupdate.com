@@ -53,7 +53,7 @@ Summerlin is a master-planned community in the Las Vegas Valley, with listings i
 Henderson (89002-89015) continues to draw buyers to Green Valley (89012, 89014) and Seven Hills (89052, 89074).
 
 ### North Las Vegas Growth
-North Las Vegas (89030-89086) offers excellent value with newer construction in Skye Canyon (89084) and Centennial Hills (89031), attracting first-time buyers and families.
+North Las Vegas (89030-89086) offers excellent value with newer construction in Skye Canyon (89084) and Centennial Hills (89031), attracting first-time buyers.
 
 ## What This Means for Buyers and Sellers
 
@@ -571,7 +571,7 @@ As of November 2025, Las Vegas investment property market offers:
 
 ### Location Analysis
 - **Job Growth**: Areas near employment centers
-- **School Quality**: Affects tenant quality and property values
+- **School Zoning**: Check zoning with CCSD for each address
 - **Infrastructure**: New development and improvements
 - **Crime data**: LVMPD and Henderson Police publish crime maps online
 

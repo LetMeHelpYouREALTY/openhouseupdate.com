@@ -196,7 +196,7 @@ export default component$(() => {
           <h3>Top Henderson Communities</h3>
           <ul>
             <li>
-              <strong>Green Valley (89012, 89014):</strong> Established streets near Green Valley
+              <strong>Green Valley (89012, 89014):</strong> Mature streets near Green Valley
               Ranch and Coronado High School
             </li>
             <li>

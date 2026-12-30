@@ -311,7 +311,7 @@ export default component$(() => {
             <ul>
               <li>Slightly longer commute to Las Vegas (20-30 min)</li>
               <li>Less centralized shopping than Downtown Summerlin</li>
-              <li>School ratings slightly lower than Summerlin</li>
+              <li>Check school zoning with CCSD for each address</li>
               <li>Older houses may need updates</li>
             </ul>
           </div>
@@ -396,7 +396,7 @@ export const head: DocumentHead = {
     {
       name: 'description',
       content:
-        'Compare Summerlin vs Henderson Las Vegas. Detailed comparison of home prices, schools, safety, amenities, and lifestyle to help you choose the right community.',
+        'Compare Summerlin vs Henderson Las Vegas. Detailed comparison of home prices, schools, amenities, and lifestyle to help you choose the right community.',
     },
     {
       name: 'keywords',
@@ -410,7 +410,7 @@ export const head: DocumentHead = {
     {
       property: 'og:description',
       content:
-        'Compare Summerlin vs Henderson Las Vegas. Detailed comparison of home prices, schools, safety, amenities, and lifestyle to help you choose the right community.',
+        'Compare Summerlin vs Henderson Las Vegas. Detailed comparison of home prices, schools, amenities, and lifestyle to help you choose the right community.',
     },
     {
       property: 'og:type',

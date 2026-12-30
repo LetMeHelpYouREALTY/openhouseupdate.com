@@ -185,7 +185,7 @@ export default component$(() => {
               GVR
             </li>
             <li>
-              <strong>Established Streets:</strong> Mature landscaping and 1,800–3,500 sq ft floor
+              <strong>Mature Streets:</strong> Mature landscaping and 1,800–3,500 sq ft floor
               plans
             </li>
             <li>

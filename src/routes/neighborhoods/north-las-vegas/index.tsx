@@ -211,7 +211,7 @@ export default component$(() => {
               <strong>Aliante:</strong> Community with shopping center, golf course, and parks
             </li>
             <li>
-              <strong>Eldorado:</strong> Established streets with 1990s–2000s floor plans
+              <strong>Eldorado:</strong> Mature streets with 1990s–2000s floor plans
             </li>
           </ul>
 
